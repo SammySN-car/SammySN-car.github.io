@@ -5,17 +5,22 @@ import assert from 'node:assert';
 const css = readFileSync(new URL('../css/styles.css', import.meta.url), 'utf8');
 
 test('defines dark theme tokens on :root', () => {
-  assert.match(css, /:root\s*\{[^}]*--bg:\s*#0a0e14/);
-  assert.match(css, /--surface:\s*#111827/);
-  assert.match(css, /--primary:\s*#22d3ee/);
-  assert.match(css, /--secondary:\s*#a78bfa/);
-  assert.match(css, /--text:\s*#e5e7eb/);
+  assert.match(css, /:root\s*\{[^}]*--bg:\s*#101214/);
+  assert.match(css, /--surface:\s*#171a1e/);
+  assert.match(css, /--primary:\s*#8c9bff/);
+  assert.match(css, /--pass:\s*#4cc38a/);
+  assert.match(css, /--text:\s*#e8eae6/);
 });
 
 test('defines light theme overrides', () => {
   assert.match(css, /\[data-theme="light"\]/);
-  assert.match(css, /--bg:\s*#f8f9fa/);
-  assert.match(css, /--primary:\s*#0e7490/);
+  assert.match(css, /--bg:\s*#f3f4f1/);
+  assert.match(css, /--primary:\s*#2f4bff/);
+  assert.match(css, /--mark:\s*#ffe45c/);
+});
+
+test('score highlight animation respects reduced motion', () => {
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\)\s*\{\s*\.mark/);
 });
 
 test('gates scroll-behavior behind no-preference', () => {
