@@ -1,17 +1,22 @@
 'use strict';
 
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  try { localStorage.setItem('theme', theme); } catch (_) {}
+function syncThemeLabel(theme) {
   var btn = document.getElementById('theme-toggle');
   if (btn) {
     btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   }
 }
 
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  try { localStorage.setItem('theme', theme); } catch (_) {}
+  syncThemeLabel(theme);
+}
+
 function bindThemeToggle() {
   var btn = document.getElementById('theme-toggle');
   if (!btn) return;
+  syncThemeLabel(document.documentElement.getAttribute('data-theme') || 'dark');
   btn.addEventListener('click', function () {
     var current = document.documentElement.getAttribute('data-theme') || 'dark';
     applyTheme(current === 'dark' ? 'light' : 'dark');
@@ -92,6 +97,13 @@ function initMobileNav() {
 
   menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      toggle.focus();
+    }
   });
 }
 
