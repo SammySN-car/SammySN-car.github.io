@@ -1,10 +1,5 @@
 'use strict';
 
-function resolveInitialTheme(stored, prefersLight) {
-  if (stored === 'dark' || stored === 'light') return stored;
-  return prefersLight ? 'light' : 'dark';
-}
-
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   try { localStorage.setItem('theme', theme); } catch (_) {}
